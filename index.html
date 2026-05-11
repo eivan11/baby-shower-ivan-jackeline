@@ -198,7 +198,7 @@ html,body{margin:0;padding:0;background:var(--cream);font-family:'Lato',sans-ser
     <p class="location-label">Lugar del evento</p>
     <p class="location-name">Las Mañanitas</p>
     <p class="location-addr">Género 16 de Julio, Panamá</p>
-    <a class="maps-btn" href="#" id="maps-link">📍 &nbsp; Google Maps</a>
+    <a class="maps-btn" href="https://maps.app.goo.gl/qTihppTvVAeZ52bF8" target="_blank">📍 &nbsp; Google Maps</a>
   </section>
 
   <div class="divider"><span class="divider-line"></span><span class="divider-icon">🐝</span><span class="divider-line"></span></div>
@@ -242,7 +242,7 @@ html,body{margin:0;padding:0;background:var(--cream);font-family:'Lato',sans-ser
         <div style="background:#f5e8c8;border-radius:10px;padding:12px 8px;font-family:'Lato',sans-serif;font-weight:700;font-size:13px;color:#6b3a1f;">🛍 El Costo</div>
         <div style="background:#f5e8c8;border-radius:10px;padding:12px 8px;font-family:'Lato',sans-serif;font-weight:700;font-size:13px;color:#6b3a1f;">🛍 Titan</div>
         <div style="background:#f5e8c8;border-radius:10px;padding:12px 8px;font-family:'Lato',sans-serif;font-weight:700;font-size:13px;color:#6b3a1f;">🛍 Steven</div>
-        <div style="background:#f5e8c8;border-radius:10px;padding:12px 8px;font-family:'Lato',sans-serif;font-weight:700;font-size:13px;color:#6b3a1f;">🛍 Dorian</div>
+        <div style="background:#f5e8c8;border-radius:10px;padding:12px 8px;font-family:'Lato',sans-serif;font-weight:700;font-size:13px;color:#6b3a1f;">🛍 Sack</div>
         <div style="background:#f5e8c8;border-radius:10px;padding:12px 8px;font-family:'Lato',sans-serif;font-weight:700;font-size:13px;color:#6b3a1f;">🛍 El Machetazo</div>
         <div style="background:#f5e8c8;border-radius:10px;padding:12px 8px;font-family:'Lato',sans-serif;font-weight:700;font-size:13px;color:#6b3a1f;">🛍 Arrocha</div>
         <div style="background:#f5e8c8;border-radius:10px;padding:12px 8px;font-family:'Lato',sans-serif;font-weight:700;font-size:13px;color:#6b3a1f;">🛍 Popys</div>
@@ -306,5 +306,26 @@ tick();setInterval(tick,1000);
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});
 document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
 </script>
+
+  <!-- Music Player -->
+  <div id="music-btn" onclick="toggleMusic()" style="position:fixed;bottom:24px;right:24px;z-index:1000;width:52px;height:52px;background:var(--honey);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.2);border:2px solid var(--gold-light);">🎵</div>
+  <iframe id="yt-player" width="0" height="0" style="position:absolute;" src="https://www.youtube.com/embed/VjfGWTeSWF0?autoplay=1&loop=1&playlist=VjfGWTeSWF0&controls=0&mute=0" allow="autoplay" frameborder="0"></iframe>
+  <script>
+    var playing = true;
+    var muted = false;
+    function toggleMusic() {
+      var btn = document.getElementById('music-btn');
+      var iframe = document.getElementById('yt-player');
+      if (playing) {
+        iframe.src = '';
+        btn.textContent = '🔇';
+        playing = false;
+      } else {
+        iframe.src = 'https://www.youtube.com/embed/VjfGWTeSWF0?autoplay=1&loop=1&playlist=VjfGWTeSWF0&controls=0';
+        btn.textContent = '🎵';
+        playing = true;
+      }
+    }
+  </script>
 </body>
 </html>
